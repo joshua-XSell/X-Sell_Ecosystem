@@ -1,0 +1,9 @@
+table_schema,table_name,trigger_name,action_timing,event,action_statement
+public,employee_permissions,update_employee_permissions_updated_at,BEFORE,UPDATE,EXECUTE FUNCTION update_updated_at_column()
+public,help_videos,update_help_videos_updated_at,BEFORE,UPDATE,EXECUTE FUNCTION update_updated_at_column()
+public,platform_credentials,update_platform_credentials_updated_at,BEFORE,UPDATE,EXECUTE FUNCTION update_updated_at_column()
+public,profiles,update_profiles_updated_at,BEFORE,UPDATE,EXECUTE FUNCTION update_updated_at_column()
+public,subscription_plans,update_subscription_plans_updated_at,BEFORE,UPDATE,EXECUTE FUNCTION update_updated_at_column()
+public,subscription_requests,update_subscription_requests_updated_at,BEFORE,UPDATE,EXECUTE FUNCTION update_updated_at_column()
+public,tickets,update_tickets_updated_at,BEFORE,UPDATE,EXECUTE FUNCTION update_updated_at_column()
+public,user_subscriptions,update_user_subscriptions_updated_at,BEFORE,UPDATE,EXECUTE FUNCTION update_updated_at_column()

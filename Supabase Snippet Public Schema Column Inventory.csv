@@ -1,0 +1,101 @@
+table_schema,table_name,column_name,data_type,is_nullable,column_default
+public,authorized_employees,id,bigint,YES,null
+public,authorized_employees,user_id,uuid,YES,null
+public,authorized_employees,name,text,YES,null
+public,authorized_employees,email,text,YES,null
+public,authorized_employees,role,text,YES,null
+public,authorized_employees,can_manage_sitaty,boolean,YES,null
+public,authorized_employees,is_admin,boolean,YES,null
+public,authorized_employees,granted_by,bigint,YES,null
+public,authorized_employees,granted_at,timestamp with time zone,YES,null
+public,clients,id,bigint,NO,null
+public,clients,created_at,timestamp with time zone,NO,now()
+public,clients,customer_name,text,NO,''::text
+public,clients,opportunity_name,text,NO,''::text
+public,clients,stage,text,NO,''::text
+public,clients,project_type,text,NO,''::text
+public,clients,contact_person,text,NO,''::text
+public,clients,email,text,NO,''::text
+public,clients,mobile,text,NO,''::text
+public,clients,customer_website,text,YES,''::text
+public,clients,deal_closing_date,date,NO,null
+public,clients,opportunity_owner_id,bigint,YES,null
+public,employee_permissions,id,uuid,NO,uuid_generate_v4()
+public,employee_permissions,employee_id,bigint,NO,null
+public,employee_permissions,can_manage_sitaty,boolean,YES,false
+public,employee_permissions,granted_by,bigint,YES,null
+public,employee_permissions,granted_at,timestamp with time zone,YES,now()
+public,employee_permissions,created_at,timestamp with time zone,YES,now()
+public,employee_permissions,updated_at,timestamp with time zone,YES,now()
+public,employees,id,bigint,NO,null
+public,employees,created_at,timestamp with time zone,NO,now()
+public,employees,name,text,NO,''::text
+public,employees,title,text,NO,''::text
+public,employees,profilePic,text,YES,null
+public,employees,manager,text,NO,null
+public,employees,mobile,text,NO,''::text
+public,employees,email,text,NO,''::text
+public,employees,start_date,date,YES,null
+public,employees,birth_date,date,YES,null
+public,employees,role,text,NO,'employee'::text
+public,employees,user_id,uuid,YES,null
+public,help_categories,id,uuid,NO,uuid_generate_v4()
+public,help_categories,name,text,NO,null
+public,help_categories,description,text,YES,null
+public,help_categories,icon,text,YES,null
+public,help_categories,display_order,integer,YES,0
+public,help_categories,is_active,boolean,YES,true
+public,help_categories,created_at,timestamp with time zone,YES,now()
+public,help_videos,id,uuid,NO,uuid_generate_v4()
+public,help_videos,title,text,NO,null
+public,help_videos,description,text,YES,null
+public,help_videos,video_url,text,NO,null
+public,help_videos,thumbnail_url,text,YES,null
+public,help_videos,category_id,uuid,YES,null
+public,help_videos,duration,integer,YES,null
+public,help_videos,view_count,integer,YES,0
+public,help_videos,is_active,boolean,YES,true
+public,help_videos,tags,ARRAY,YES,null
+public,help_videos,created_at,timestamp with time zone,YES,now()
+public,help_videos,updated_at,timestamp with time zone,YES,now()
+public,notifications,id,uuid,NO,uuid_generate_v4()
+public,notifications,user_id,uuid,NO,null
+public,notifications,title,text,NO,null
+public,notifications,message,text,NO,null
+public,notifications,type,text,NO,null
+public,notifications,is_read,boolean,YES,false
+public,notifications,action_url,text,YES,null
+public,notifications,metadata,jsonb,YES,'{}'::jsonb
+public,notifications,created_at,timestamp with time zone,YES,now()
+public,notifications,read_at,timestamp with time zone,YES,null
+public,platform_credentials,id,uuid,NO,uuid_generate_v4()
+public,platform_credentials,user_id,uuid,NO,null
+public,platform_credentials,username,text,NO,null
+public,platform_credentials,password,text,NO,null
+public,platform_credentials,platform_url,text,NO,'https://builder.sitaty.com'::text
+public,platform_credentials,api_key,text,YES,null
+public,platform_credentials,created_at,timestamp with time zone,YES,now()
+public,platform_credentials,last_accessed,timestamp with time zone,YES,null
+public,platform_credentials,updated_at,timestamp with time zone,YES,now()
+public,profiles,id,uuid,NO,null
+public,profiles,full_name,text,NO,null
+public,profiles,company_name,text,YES,null
+public,profiles,phone,text,YES,null
+public,profiles,avatar_url,text,YES,null
+public,profiles,created_at,timestamp with time zone,YES,now()
+public,profiles,updated_at,timestamp with time zone,YES,now()
+public,profiles,is_staff,boolean,YES,false
+public,profiles,email,text,YES,null
+public,subscription_plans,id,uuid,NO,uuid_generate_v4()
+public,subscription_plans,name,text,NO,null
+public,subscription_plans,description,text,YES,null
+public,subscription_plans,features,jsonb,YES,'[]'::jsonb
+public,subscription_plans,initial_cost,numeric,NO,0
+public,subscription_plans,monthly_fee,numeric,NO,0
+public,subscription_plans,is_active,boolean,YES,true
+public,subscription_plans,is_featured,boolean,YES,false
+public,subscription_plans,display_order,integer,YES,0
+public,subscription_plans,created_at,timestamp with time zone,YES,now()
+public,subscription_plans,updated_at,timestamp with time zone,YES,now()
+public,subscription_requests,id,uuid,NO,uuid_generate_v4()
+public,subscription_requests,user_id,uuid,NO,null

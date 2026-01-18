@@ -1,0 +1,125 @@
+schema_name,function_name,args,return_type,security,definition
+public,can_manage_sitaty,,boolean,definer,"CREATE OR REPLACE FUNCTION public.can_manage_sitaty()
+ RETURNS boolean
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+AS $function$
+BEGIN
+  RETURN EXISTS (
+    SELECT 1 FROM public.employees 
+    WHERE user_id = auth.uid() AND role = 'admin'
+  ) OR EXISTS (
+    SELECT 1 FROM public.employee_permissions ep
+    JOIN public.employees e ON e.id = ep.employee_id
+    WHERE e.user_id = auth.uid() AND ep.can_manage_sitaty = true
+  );
+END;
+$function$
+"
+public,get_bool_permission_keys,,SETOF text,definer,"CREATE OR REPLACE FUNCTION public.get_bool_permission_keys()
+ RETURNS SETOF text
+ LANGUAGE sql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+  select column_name::text
+  from information_schema.columns
+  where table_schema = 'public'
+    and table_name  = 'employee_permissions'
+    and data_type   = 'boolean'
+    and column_name not in ('id','employee_id','granted_by','granted_at','created_at','updated_at')
+  order by column_name;
+$function$
+"
+public,handle_new_user,,trigger,definer,"CREATE OR REPLACE FUNCTION public.handle_new_user()
+ RETURNS trigger
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+AS $function$
+BEGIN
+  INSERT INTO public.profiles (id, full_name, avatar_url, email)
+  VALUES (
+    NEW.id,
+    COALESCE(NEW.raw_user_meta_data->>'full_name', 'User'),
+    NEW.raw_user_meta_data->>'avatar_url',
+    NEW.email
+  );
+  RETURN NEW;
+END;
+$function$
+"
+public,is_admin,,boolean,definer,"CREATE OR REPLACE FUNCTION public.is_admin()
+ RETURNS boolean
+ LANGUAGE plpgsql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public', 'auth'
+AS $function$
+declare
+  uid uuid := auth.uid();
+begin
+  if uid is null then
+    return false;
+  end if;
+  return exists (
+    select 1
+    from public.employees e
+    where e.user_id = uid
+      and lower(e.role) = 'admin'
+  );
+end;
+$function$
+"
+public,is_admin,uid uuid,boolean,definer,"CREATE OR REPLACE FUNCTION public.is_admin(uid uuid)
+ RETURNS boolean
+ LANGUAGE sql
+ STABLE SECURITY DEFINER
+AS $function$
+  select exists (
+    select 1
+    from public.employees e
+    where e.user_id = uid and e.role = 'admin'
+  );
+$function$
+"
+public,is_authorized_employee,user_uid uuid,boolean,definer,"CREATE OR REPLACE FUNCTION public.is_authorized_employee(user_uid uuid)
+ RETURNS boolean
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+AS $function$
+BEGIN
+  RETURN EXISTS (
+    -- Check if admin
+    SELECT 1 FROM public.employees 
+    WHERE user_id = user_uid AND role = 'admin'
+  ) OR EXISTS (
+    -- Check if has permission
+    SELECT 1 FROM public.employee_permissions ep
+    JOIN public.employees e ON e.id = ep.employee_id
+    WHERE e.user_id = user_uid AND ep.can_manage_sitaty = true
+  );
+END;
+$function$
+"
+public,is_staff,,boolean,definer,"CREATE OR REPLACE FUNCTION public.is_staff()
+ RETURNS boolean
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+AS $function$
+BEGIN
+  RETURN EXISTS (
+    SELECT 1 FROM public.employees 
+    WHERE user_id = auth.uid()
+  );
+END;
+$function$
+"
+public,update_updated_at_column,,trigger,invoker,"CREATE OR REPLACE FUNCTION public.update_updated_at_column()
+ RETURNS trigger
+ LANGUAGE plpgsql
+AS $function$
+BEGIN
+  NEW.updated_at = NOW();
+  RETURN NEW;
+END;
+$function$
+"

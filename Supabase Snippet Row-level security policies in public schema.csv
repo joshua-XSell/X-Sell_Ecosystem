@@ -1,0 +1,61 @@
+schemaname,tablename,policyname,permissive,roles,cmd,using_expression,with_check_expression
+public,clients,clients_delete_admin,PERMISSIVE,{authenticated},DELETE,is_admin(),null
+public,clients,clients_insert_any,PERMISSIVE,{authenticated},INSERT,null,"(EXISTS ( SELECT 1
+   FROM employees e
+  WHERE (e.user_id = auth.uid())))"
+public,clients,clients_select_all,PERMISSIVE,{authenticated},SELECT,true,null
+public,clients,clients_update_owner_or_admin,PERMISSIVE,{authenticated},UPDATE,"(is_admin() OR (EXISTS ( SELECT 1
+   FROM employees e
+  WHERE ((e.user_id = auth.uid()) AND (e.id = clients.opportunity_owner_id)))))","(is_admin() OR (EXISTS ( SELECT 1
+   FROM employees e
+  WHERE ((e.user_id = auth.uid()) AND (e.id = clients.opportunity_owner_id)))))"
+public,employee_permissions,admin_delete_permissions,PERMISSIVE,{authenticated},DELETE,is_admin(),null
+public,employee_permissions,admin_insert_permissions,PERMISSIVE,{authenticated},INSERT,null,is_admin()
+public,employee_permissions,admin_read_all_permissions,PERMISSIVE,{authenticated},SELECT,is_admin(),null
+public,employee_permissions,admin_update_permissions,PERMISSIVE,{authenticated},UPDATE,is_admin(),is_admin()
+public,employee_permissions,emp_read_own,PERMISSIVE,{authenticated},SELECT,"(employee_id IN ( SELECT e.id
+   FROM employees e
+  WHERE (e.user_id = auth.uid())))",null
+public,employees,employees_admin_write,PERMISSIVE,{authenticated},ALL,is_admin(),is_admin()
+public,employees,employees_delete_admin_no_self_delete,PERMISSIVE,{authenticated},DELETE,(is_admin() AND (user_id <> auth.uid())),null
+public,employees,employees_insert_admin,PERMISSIVE,{authenticated},INSERT,null,is_admin()
+public,employees,employees_select_all,PERMISSIVE,{authenticated},SELECT,true,null
+public,employees,employees_update_admin_no_self_demote,PERMISSIVE,{authenticated},UPDATE,is_admin(),"(is_admin() AND
+CASE
+    WHEN (user_id = auth.uid()) THEN (lower(role) = 'admin'::text)
+    ELSE true
+END)"
+public,help_categories,Anyone can view help categories,PERMISSIVE,{public},SELECT,true,null
+public,help_videos,Anyone can view active help videos,PERMISSIVE,{public},SELECT,(is_active = true),null
+public,help_videos,Authenticated users can update view count,PERMISSIVE,{public},UPDATE,(is_active = true),null
+public,notifications,System can create notifications,PERMISSIVE,{public},INSERT,null,true
+public,notifications,Users can update own notifications,PERMISSIVE,{public},UPDATE,(auth.uid() = user_id),null
+public,notifications,Users can view own notifications,PERMISSIVE,{public},SELECT,(auth.uid() = user_id),null
+public,platform_credentials,System can create credentials,PERMISSIVE,{public},INSERT,null,true
+public,platform_credentials,Users can view own credentials,PERMISSIVE,{public},SELECT,(auth.uid() = user_id),null
+public,profiles,Admins/Employees can insert profiles,PERMISSIVE,{public},INSERT,null,sitaty.is_authorized_employee(auth.uid())
+public,profiles,Admins/Employees can select profiles,PERMISSIVE,{public},SELECT,sitaty.is_authorized_employee(auth.uid()),null
+public,profiles,Admins/Employees can update profiles,PERMISSIVE,{public},UPDATE,sitaty.is_authorized_employee(auth.uid()),null
+public,profiles,Users can insert own profile,PERMISSIVE,{public},INSERT,null,(auth.uid() = id)
+public,profiles,Users can update own profile,PERMISSIVE,{public},UPDATE,(auth.uid() = id),null
+public,profiles,Users can view own profile,PERMISSIVE,{public},SELECT,(auth.uid() = id),null
+public,subscription_plans,Anyone can view active plans,PERMISSIVE,{public},SELECT,(is_active = true),null
+public,subscription_requests,Authorized employees can update requests,PERMISSIVE,{public},UPDATE,can_manage_sitaty(),null
+public,subscription_requests,Users can create subscription requests,PERMISSIVE,{public},INSERT,null,(auth.uid() = user_id)
+public,subscription_requests,Users can update own pending requests,PERMISSIVE,{public},UPDATE,((auth.uid() = user_id) AND (status = 'pending'::text)),null
+public,subscription_requests,Users can view own subscription requests,PERMISSIVE,{public},SELECT,((auth.uid() = user_id) OR can_manage_sitaty()),null
+public,ticket_messages,Staff can create messages on all tickets,PERMISSIVE,{public},INSERT,null,is_staff()
+public,ticket_messages,Staff can view all messages,PERMISSIVE,{public},SELECT,is_staff(),null
+public,ticket_messages,Users can create messages for own tickets,PERMISSIVE,{public},INSERT,null,"(EXISTS ( SELECT 1
+   FROM tickets
+  WHERE ((tickets.id = ticket_messages.ticket_id) AND (tickets.user_id = auth.uid()))))"
+public,ticket_messages,Users can view messages for own tickets,PERMISSIVE,{public},SELECT,"(EXISTS ( SELECT 1
+   FROM tickets
+  WHERE ((tickets.id = ticket_messages.ticket_id) AND (tickets.user_id = auth.uid()))))",null
+public,tickets,Staff can update all tickets,PERMISSIVE,{public},UPDATE,is_staff(),null
+public,tickets,Staff can view all tickets,PERMISSIVE,{public},SELECT,is_staff(),null
+public,tickets,Users can create tickets,PERMISSIVE,{public},INSERT,null,(auth.uid() = user_id)
+public,tickets,Users can update own tickets,PERMISSIVE,{public},UPDATE,(auth.uid() = user_id),null
+public,tickets,Users can view own tickets,PERMISSIVE,{public},SELECT,(auth.uid() = user_id),null
+public,user_subscriptions,Users can insert own subscription,PERMISSIVE,{public},INSERT,null,(auth.uid() = user_id)
+public,user_subscriptions,Users can view own subscription,PERMISSIVE,{public},SELECT,(auth.uid() = user_id),null

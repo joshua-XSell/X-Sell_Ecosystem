@@ -1,0 +1,14 @@
+schema_name,table_name,rls_enabled,rls_forced
+public,clients,true,false
+public,employee_permissions,true,false
+public,employees,true,false
+public,help_categories,true,false
+public,help_videos,true,false
+public,notifications,true,false
+public,platform_credentials,true,false
+public,profiles,true,false
+public,subscription_plans,true,false
+public,subscription_requests,true,false
+public,ticket_messages,true,false
+public,tickets,true,false
+public,user_subscriptions,true,false
